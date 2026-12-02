@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Document Generation POC — Scope and Extended Scope</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>*{box-sizing:border-box} body{margin:0;background:#888} section{width:1920px;height:1080px;overflow:hidden;position:relative;page-break-after:always;break-after:page}
+@page{size:1920px 1080px;margin:0}
+section { padding: 96px 128px; font-family: 'Inter', Arial, sans-serif; }
+.light { background: #F5F6F8; color: #14213D; }
+.dark { background: #14213D; color: #F3F5F8; }
+
+.title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; margin: 0 0 20px; }
+.light .title { color: #14213D; }
+.dark .title { color: #F3F5F8; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 16px; }
+.light .eyebrow { color: #1F5FD1; }
+.dark .eyebrow { color: #F2A65A; }
+.lede { font-size: 26px; line-height: 1.4; margin: 0 0 32px; }
+.light .lede { color: #4A5568; }
+.dark .lede { color: #C3CDE3; }
+
+/* Slide 1: two paths */
+.tracks { display: flex; gap: 40px; }
+.track { flex: 1; background: #FDFDFC; border-radius: 16px; padding: 32px 40px; border-top: 8px solid #1F5FD1; }
+.track.a { border-top-color: #D9822B; }
+.track .tag { font-size: 24px; font-weight: 600; margin: 0 0 8px; color: #1F5FD1; }
+.track.a .tag { color: #A35A12; }
+.track .name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0 0 20px; color: #14213D; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 0 0 24px; }
+.flow .chip { font-size: 24px; line-height: 1.2; padding: 8px 14px; border-radius: 999px; background: #EAEEF4; color: #14213D; margin: 0; }
+.flow .chip.engine { background: #1F5FD1; color: #FBFBF8; }
+.track.a .flow .chip.engine { background: #F6E3CE; color: #6B3A0A; }
+.flow .arr { font-size: 24px; color: #5B6473; margin: 0; }
+.track .points { margin: 0; padding-left: 30px; font-size: 24px; line-height: 1.4; color: #3D4A5C; }
+.track .points li { margin-bottom: 10px; }
+.compare { margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #3D4A5C; }
+.compare b { color: #14213D; }
+
+/* Slide 2: extended scope */
+.arch { display: grid; grid-template-columns: 1fr 56px 1.2fr 56px 1fr; column-gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.col .collabel { font-size: 24px; font-weight: 600; color: #F2A65A; margin: 0; }
+.box { background: #1F2F57; border-radius: 14px; padding: 20px 22px; }
+.box .boxtitle { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: #F3F5F8; }
+.box .boxtext { font-size: 24px; line-height: 1.35; color: #C3CDE3; margin: 0; }
+.app { background: #182850; border: 3px solid #F2A65A; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.app .box { background: #26396A; }
+.arrowcell { display: flex; align-items: center; justify-content: center; }
+.domains-label { font-size: 24px; font-weight: 600; color: #F3F5F8; margin: 32px 0 12px; }
+.domains { display: flex; flex-wrap: wrap; gap: 14px; }
+.domains .dchip { font-size: 24px; line-height: 1.2; padding: 10px 18px; border-radius: 999px; border: 2px solid #5A6E9C; color: #E6EBF5; margin: 0; }
+.outcome { margin-top: 28px; background: #14213D; border-radius: 14px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.outcome p { font-size: 24px; line-height: 1.4; color: #F3F5F8; margin: 0; }
+.outcome .next { color: #C3CDE3; }
+.optnote { margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #C3CDE3; }
+.optnote b { color: #F2A65A; }
+</style></head><body>
+<section id="poc-scope" class="light">
+<p class="eyebrow">Document generation · POC scope</p>
+<h1 class="title">POC: two rendering paths, one micro app</h1>
+<p class="lede">A standalone document micro app on the modern stack, with better document viewing; built to be reused, embedded in CP later and carried into the target state.</p>
+<div class="tracks">
+<div class="track a">
+<p class="tag">Path A · existing API</p>
+<h3 class="name">Tungsten (CWLP APIs)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">CWLP API</p><p class="arr">→</p><p class="chip">PDF</p>
+</div>
+<ul class="points">
+<li>Call the existing CWLP APIs (Tungsten)</li>
+<li>Show the returned PDF in the micro app’s doc viewer</li>
+</ul>
+</div>
+<div class="track b">
+<p class="tag">Path B · our new API</p>
+<h3 class="name">Aspose (our DocGen API)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">Aspose API</p><p class="arr">→</p><p class="chip">PDF/UA</p>
+</div>
+<ul class="points">
+<li>Turn a typical existing PDF into a Word template, with Aspose notation for fields, repeating rows and conditions</li>
+<li>Our Spring Boot API fills it from a JSON payload; Aspose renders an accessible PDF</li>
+<li>Shown in the same micro app viewer as Path A</li>
+</ul>
+</div>
+</div>
+<p class="compare"><b>Compared on:</b> authoring effort · dynamic rows and conditions · accessibility (PDF/UA) · ease of integration · licence and hosting</p>
+<div class="outcome">
+<p><b>POC outcome:</b> both paths demoed in the standalone micro app, a side-by-side scorecard, and an engine recommendation</p>
+<p class="next">Not in the POC: embedding in CP, e-signature, archive, bulk upload and packages (next slide)</p>
+</div>
+
+</section>
+<section id="extended-scope" class="dark">
+<p class="eyebrow">After the POC · extended scope</p>
+<h1 class="title">Extended scope: lending document micro app</h1>
+<p class="lede">One micro app that any lending application can reuse, with Aspose as the rendering engine.</p>
+<div class="arch">
+<div class="col">
+<p class="collabel">Who uses it</p>
+<div class="box"><h3 class="boxtitle">Credit Platform (CP)</h3><p class="boxtext">Micro app embedded in CP (first step after the POC)</p></div>
+<div class="box"><h3 class="boxtitle">Other lending apps</h3><p class="boxtext">Same API and same micro front end</p></div>
+<div class="box"><h3 class="boxtitle">Bulk upload</h3><p class="boxtext">Batch jobs with retries and no duplicates</p></div>
+</div>
+<div class="arrowcell"><div style="width:52px;height:36px;background:#F2A65A;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div></div>
+<div class="col">
+<p class="collabel">Doc micro app</p>
+<div class="app">
+<div class="box"><h3 class="boxtitle">Micro front end</h3><p class="boxtext">Doc viewer: preview, review a package, print, download</p></div>
+<div class="box"><h3 class="boxtitle">Microservice · DocGen API</h3><p class="boxtext">Templates, validation, packages and audit; Aspose.Words and Aspose.PDF render</p></div>
+</div>
+</div>
+<div class="arrowcell"><div style="width:52px;height:36px;background:#F2A65A;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div></div>
+<div class="col">
+<p class="collabel">Connects to</p>
+<div class="box"><h3 class="boxtitle">DocuSign</h3><p class="boxtext">Envelopes placed from template signature positions; status back to callers</p></div>
+<div class="box"><h3 class="boxtitle">DocHub archive</h3><p class="boxtext">Issued documents with certificate of completion</p></div>
+<div class="box"><h3 class="boxtitle">Packages</h3><p class="boxtext">Ordered document sets, generated and signed together</p></div>
+</div>
+</div>
+<p class="domains-label">Document domains: one service first, split by line of business later</p>
+<div class="domains">
+<p class="dchip">Securities-based lending</p>
+<p class="dchip">Real estate lending</p>
+<p class="dchip">Official and tax forms</p>
+<p class="dchip">Credit memos and term sheets</p>
+</div>
+<p class="optnote"><b>Option to explore:</b> Jasper as an alternative engine, if we want to walk through it</p>
+
+</section>
+
+</body></html>

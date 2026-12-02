@@ -1,0 +1,36 @@
+<section id="poc-scope" class="light">
+<p class="eyebrow">Document generation · POC scope</p>
+<h1 class="title">POC: two rendering paths, one micro app</h1>
+<p class="lede">A standalone document micro app on the modern stack, with better document viewing; built to be reused, embedded in CP later and carried into the target state.</p>
+<div class="tracks">
+<div class="track a">
+<p class="tag">Path A · existing API</p>
+<h3 class="name">Tungsten (CWLP APIs)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">CWLP API</p><p class="arr">→</p><p class="chip">PDF</p>
+</div>
+<ul class="points">
+<li>Call the existing CWLP APIs (Tungsten)</li>
+<li>Show the returned PDF in the micro app’s doc viewer</li>
+</ul>
+</div>
+<div class="track b">
+<p class="tag">Path B · our new API</p>
+<h3 class="name">Aspose (our DocGen API)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">Aspose API</p><p class="arr">→</p><p class="chip">PDF/UA</p>
+</div>
+<ul class="points">
+<li>Turn a typical existing PDF into a Word template, with Aspose notation for fields, repeating rows and conditions</li>
+<li>Our Spring Boot API fills it from a JSON payload; Aspose renders an accessible PDF</li>
+<li>Shown in the same micro app viewer as Path A</li>
+</ul>
+</div>
+</div>
+<p class="compare"><b>Compared on:</b> authoring effort · dynamic rows and conditions · accessibility (PDF/UA) · ease of integration · licence and hosting</p>
+<div class="outcome">
+<p><b>POC outcome:</b> both paths demoed in the standalone micro app, a side-by-side scorecard, and an engine recommendation</p>
+<p class="next">Not in the POC: embedding in CP, e-signature, archive, bulk upload and packages (next slide)</p>
+</div>
+<aside>The POC is a standalone document micro app on the modern tech stack. It is not yet embedded in Credit Platform; that comes after the POC. The idea is a reusable app with better document viewing that we can embed in CP and carry into the target state. Inside the same micro app we run two paths that differ only in the engine. Path A calls the existing CWLP APIs (Tungsten) and shows the returned PDF in the viewer. Path B uses our own Spring Boot API with Aspose behind it: we take a typical existing PDF, rebuild it as a Word template with the Aspose notation for fields, repeating rows and conditions, and render an accessible PDF from a JSON payload. We compare the two on the five points shown. Embedding in CP, signing, archive, bulk and packages are on the next slide.</aside>
+</section>

@@ -1,0 +1,37 @@
+<section id="extended-scope" class="dark">
+<p class="eyebrow">After the POC · extended scope</p>
+<h1 class="title">Extended scope: lending document micro app</h1>
+<p class="lede">One micro app that any lending application can reuse, with Aspose as the rendering engine.</p>
+<div class="arch">
+<div class="col">
+<p class="collabel">Who uses it</p>
+<div class="box"><h3 class="boxtitle">Credit Platform (CP)</h3><p class="boxtext">Micro app embedded in CP (first step after the POC)</p></div>
+<div class="box"><h3 class="boxtitle">Other lending apps</h3><p class="boxtext">Same API and same micro front end</p></div>
+<div class="box"><h3 class="boxtitle">Bulk upload</h3><p class="boxtext">Batch jobs with retries and no duplicates</p></div>
+</div>
+<div class="arrowcell"><x-shape kind="arrow-right" style="width:52px;height:36px;background:#F2A65A"></x-shape></div>
+<div class="col">
+<p class="collabel">Doc micro app</p>
+<div class="app">
+<div class="box"><h3 class="boxtitle">Micro front end</h3><p class="boxtext">Doc viewer: preview, review a package, print, download</p></div>
+<div class="box"><h3 class="boxtitle">Microservice · DocGen API</h3><p class="boxtext">Templates, validation, packages and audit; Aspose.Words and Aspose.PDF render</p></div>
+</div>
+</div>
+<div class="arrowcell"><x-shape kind="arrow-right" style="width:52px;height:36px;background:#F2A65A"></x-shape></div>
+<div class="col">
+<p class="collabel">Connects to</p>
+<div class="box"><h3 class="boxtitle">DocuSign</h3><p class="boxtext">Envelopes placed from template signature positions; status back to callers</p></div>
+<div class="box"><h3 class="boxtitle">DocHub archive</h3><p class="boxtext">Issued documents with certificate of completion</p></div>
+<div class="box"><h3 class="boxtitle">Packages</h3><p class="boxtext">Ordered document sets, generated and signed together</p></div>
+</div>
+</div>
+<p class="domains-label">Document domains: one service first, split by line of business later</p>
+<div class="domains">
+<p class="dchip">Securities-based lending</p>
+<p class="dchip">Real estate lending</p>
+<p class="dchip">Official and tax forms</p>
+<p class="dchip">Credit memos and term sheets</p>
+</div>
+<p class="optnote"><b>Option to explore:</b> Jasper as an alternative engine, if we want to walk through it</p>
+<aside>After the POC, the same building blocks grow into one reusable micro app: a micro front end for the doc viewer and a microservice for generation, with Aspose as the rendering engine. Jasper stays an option we can walk through if needed. The first step after the POC is embedding the micro app in Credit Platform; other lending applications use the same API and front end; bulk upload runs as batch jobs with retries and no duplicates. Outbound, documents go to DocuSign using the signature positions taken from the template, issued documents and the certificate of completion go to the DocHub archive, and packages let a set of documents be generated and signed together. Document domains start in one service and split by line of business when volume or release cadence calls for it.</aside>
+</section>
