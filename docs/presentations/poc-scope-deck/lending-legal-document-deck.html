@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lending Legal Document micro app — POC, architecture, plan</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"><style>*{box-sizing:border-box} body{margin:0;background:#888} section{width:1920px;height:1080px;overflow:hidden;position:relative;break-after:page} @page{size:1920px 1080px;margin:0} section { padding: 96px 128px; font-family: 'Inter', Arial, sans-serif; }
+.light { background: #F5F6F8; color: #14213D; }
+.dark { background: #14213D; color: #F3F5F8; }
+
+.title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; margin: 0 0 20px; }
+.light .title { color: #14213D; }
+.dark .title { color: #F3F5F8; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 16px; }
+.light .eyebrow { color: #1F5FD1; }
+.dark .eyebrow { color: #F2A65A; }
+.lede { font-size: 26px; line-height: 1.4; margin: 0 0 32px; }
+.light .lede { color: #4A5568; }
+.dark .lede { color: #C3CDE3; }
+
+/* Slide 1: two paths */
+.tracks { display: flex; gap: 40px; }
+.track { flex: 1; background: #FDFDFC; border-radius: 16px; padding: 32px 40px; border-top: 8px solid #1F5FD1; }
+.track.a { border-top-color: #D9822B; }
+.track .tag { font-size: 24px; font-weight: 600; margin: 0 0 8px; color: #1F5FD1; }
+.track.a .tag { color: #A35A12; }
+.track .name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0 0 20px; color: #14213D; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin: 0 0 24px; }
+.flow .chip { font-size: 24px; line-height: 1.2; padding: 8px 14px; border-radius: 999px; background: #EAEEF4; color: #14213D; margin: 0; }
+.flow .chip.engine { background: #1F5FD1; color: #FBFBF8; }
+.track.a .flow .chip.engine { background: #F6E3CE; color: #6B3A0A; }
+.flow .arr { font-size: 24px; color: #5B6473; margin: 0; }
+.track .points { margin: 0; padding-left: 30px; font-size: 24px; line-height: 1.4; color: #3D4A5C; }
+.track .points li { margin-bottom: 10px; }
+.compare { margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #3D4A5C; }
+.compare b { color: #14213D; }
+
+/* Slide 2: extended scope */
+.arch { display: grid; grid-template-columns: 1fr 56px 1.2fr 56px 1fr; column-gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.col .collabel { font-size: 24px; font-weight: 600; color: #F2A65A; margin: 0; }
+.box { background: #1F2F57; border-radius: 14px; padding: 20px 22px; }
+.box .boxtitle { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: #F3F5F8; }
+.box .boxtext { font-size: 24px; line-height: 1.35; color: #C3CDE3; margin: 0; }
+.app { background: #182850; border: 3px solid #F2A65A; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.app .box { background: #26396A; }
+.arrowcell { display: flex; align-items: center; justify-content: center; }
+.domains-label { font-size: 24px; font-weight: 600; color: #F3F5F8; margin: 32px 0 12px; }
+.domains { display: flex; flex-wrap: wrap; gap: 14px; }
+.domains .dchip { font-size: 24px; line-height: 1.2; padding: 10px 18px; border-radius: 999px; border: 2px solid #5A6E9C; color: #E6EBF5; margin: 0; }
+.outcome { margin-top: 28px; background: #14213D; border-radius: 14px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.outcome p { font-size: 24px; line-height: 1.4; color: #F3F5F8; margin: 0; }
+.outcome .next { color: #C3CDE3; }
+.optnote { margin: 28px 0 0; font-size: 24px; line-height: 1.4; color: #C3CDE3; }
+.optnote b { color: #F2A65A; }
+
+/* Slide 3: architecture */
+.arch-slide { padding: 80px 128px; }
+.arch-slide .title { margin-bottom: 24px; }
+.a-main { display: grid; grid-template-columns: 340px 56px 760px 56px 340px; column-gap: 28px; }
+.a-col { display: flex; flex-direction: column; gap: 14px; }
+.a-label { font-size: 24px; font-weight: 600; color: #1F5FD1; margin: 0; }
+.a-box { background: #FDFDFC; border: 2px solid #D5DCE6; border-radius: 14px; padding: 16px 20px; }
+.a-box.ext { background: #FCEFE2; border-color: #E9B47F; }
+.a-box .a-title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0 0 4px; color: #14213D; }
+.a-box .a-text { font-size: 24px; line-height: 1.3; color: #3D4A5C; margin: 0; }
+.a-box.ext .a-text { color: #5C3A12; }
+.a-app { background: #E8EEF9; border: 3px solid #1F5FD1; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.a-app-row { display: flex; align-items: center; gap: 16px; }
+.a-app-row .mfe { width: 270px; }
+.a-app-row .svc { flex: 1; }
+.a-list { margin: 0; padding-left: 28px; font-size: 24px; line-height: 1.35; color: #3D4A5C; }
+.a-engines { font-size: 24px; line-height: 1.35; color: #3D4A5C; margin: 0; }
+.a-engines b { color: #14213D; }
+.a-arrow { display: flex; align-items: center; justify-content: center; }
+.a-bottom { display: grid; grid-template-columns: 520px 700px 380px; column-gap: 32px; margin-top: 28px; }
+.a-block { background: #FDFDFC; border: 2px solid #D5DCE6; border-radius: 14px; padding: 20px 24px; }
+.a-block .a-title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0 0 10px; color: #14213D; }
+.a-block .a-list { padding-left: 28px; }
+.a-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.a-chips .a-chip { font-size: 24px; line-height: 1.2; padding: 10px 18px; border-radius: 999px; background: #E8EEF9; color: #14213D; margin: 0; }
+.a-chips .a-chip.tbd { background: #FDFDFC; border: 2px dashed #8A96AA; color: #3D4A5C; }
+
+/* Slide 4: plan */
+.plan-slide { padding: 80px 128px; }
+.plan-slide .title { margin-bottom: 24px; }
+.tl { display: flex; flex-direction: column; gap: 10px; }
+.tl-row { display: grid; grid-template-columns: 600px repeat(8, 1fr); align-items: center; }
+.tl-row .ph { grid-column: 1 / 2; }
+.tl .mh { font-size: 24px; font-weight: 600; color: #4A5568; margin: 0; text-align: center; }
+.tl .mh.first { text-align: left; color: #1F5FD1; }
+.tl .ph { font-size: 24px; line-height: 1.25; color: #14213D; margin: 0; padding-right: 16px; }
+.tl .ph b { color: #1F5FD1; }
+.tl .bar { font-size: 24px; line-height: 1.2; color: #FBFBF8; background: #1F5FD1; border-radius: 10px; padding: 10px 14px; margin: 0; text-align: center; }
+.tl .bar.poc { background: #F2A65A; color: #14213D; }
+.tl .bar.live { background: #14213D; }
+.plan-bottom { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 32px; }
+.p-card { background: #FDFDFC; border: 2px solid #D5DCE6; border-radius: 14px; padding: 22px 28px; }
+.p-card .p-title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; margin: 0 0 12px; color: #14213D; }
+.p-table { width: 100%; border-collapse: collapse; font-size: 24px; color: #3D4A5C; }
+.p-table th { text-align: left; font-weight: 600; color: #14213D; padding: 6px 8px; border-bottom: 2px solid #D5DCE6; }
+.p-table td { padding: 6px 8px; border-bottom: 1px solid #E3E8F0; }
+.p-table .num { text-align: right; white-space: nowrap; }
+.p-table .total td { font-weight: 600; color: #14213D; border-bottom: none; }
+.p-note { font-size: 24px; line-height: 1.35; color: #4A5568; margin: 12px 0 0; }
+.p-table td:first-child { white-space: nowrap; }
+
+/* Slide 2: capabilities */
+.caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cap { background: #1F2F57; border-radius: 16px; padding: 28px 32px; border: 3px solid #1F2F57; }
+.cap.biz { border-color: #F2A65A; }
+.cap.tech { border-color: #6F9BEA; }
+.cap .cap-tag { display: inline-block; font-size: 24px; font-weight: 600; line-height: 1.2; padding: 6px 16px; border-radius: 999px; margin: 0 0 16px; }
+.cap.biz .cap-tag { background: #F2A65A; color: #14213D; }
+.cap.tech .cap-tag { background: #6F9BEA; color: #14213D; }
+.cap .cap-title { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0 0 12px; color: #F3F5F8; }
+.cap .cap-text { font-size: 24px; line-height: 1.4; color: #C3CDE3; margin: 0; }
+</style></head><body><section id="poc-scope" class="light">
+<p class="eyebrow">Document generation · POC scope</p>
+<h1 class="title">POC: two rendering paths, one micro app</h1>
+<p class="lede">A standalone document micro app on the modern stack, with better document viewing; built to be reused, embedded in CP later and carried into the target state.</p>
+<div class="tracks">
+<div class="track a">
+<p class="tag">Path A · existing API</p>
+<h3 class="name">Tungsten (CWLP APIs)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">CWLP API</p><p class="arr">→</p><p class="chip">PDF</p>
+</div>
+<ul class="points">
+<li>Call the existing CWLP APIs (Tungsten)</li>
+<li>Show the returned PDF in the micro app’s doc viewer</li>
+</ul>
+</div>
+<div class="track b">
+<p class="tag">Path B · our new API</p>
+<h3 class="name">Aspose (our DocGen API)</h3>
+<div class="flow">
+<p class="chip">Micro app viewer</p><p class="arr">→</p><p class="chip engine">Aspose API</p><p class="arr">→</p><p class="chip">PDF/UA</p>
+</div>
+<ul class="points">
+<li>Turn a typical existing PDF into a Word template, with Aspose notation for fields, repeating rows and conditions</li>
+<li>Our Spring Boot API fills it from a JSON payload; Aspose renders an accessible PDF</li>
+<li>Shown in the same micro app viewer as Path A</li>
+</ul>
+</div>
+</div>
+<p class="compare"><b>Compared on:</b> authoring effort · dynamic rows and conditions · accessibility (PDF/UA) · ease of integration · licence and hosting</p>
+<div class="outcome">
+<p><b>POC outcome:</b> both paths demoed in the standalone micro app, a side-by-side scorecard, and an engine recommendation</p>
+<p class="next">Not in the POC: embedding in CP, e-signature, archive, bulk upload and packages (part of the build)</p>
+</div>
+
+</section>
+<section id="architecture" class="light arch-slide">
+<p class="eyebrow">Architecture · all proposals in one view</p>
+<h1 class="title">Lending Legal Document micro app: architecture</h1>
+<div class="a-main">
+<div class="a-col">
+<p class="a-label">Who uses it</p>
+<div class="a-box"><h3 class="a-title">Credit Platform (CP)</h3><p class="a-text">Embeds the micro app (after the POC)</p></div>
+<div class="a-box"><h3 class="a-title">Other lending apps</h3><p class="a-text">Same API and same viewer</p></div>
+<div class="a-box"><h3 class="a-title">Bulk upload</h3><p class="a-text">Batch jobs, retries, no duplicates</p></div>
+</div>
+<div class="a-arrow"><div style="width:52px;height:36px;background:#1F5FD1;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div></div>
+<div class="a-col">
+<p class="a-label">Doc micro app (modern stack, reusable)</p>
+<div class="a-app">
+<div class="a-app-row">
+<div class="a-box mfe"><h3 class="a-title">Micro front end</h3><p class="a-text">Angular / React viewer: preview, print, download</p></div>
+<div style="width:40px;height:30px;background:#1F5FD1;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div>
+<div class="a-box svc"><h3 class="a-title">DocGen microservice</h3>
+<ul class="a-list">
+<li>Spring Boot, JSON Schema validation</li>
+<li>Template registry by template ID</li>
+<li>Packages, audit trail in MongoDB</li>
+<li>Aspose render to PDF/UA</li>
+</ul></div>
+</div>
+<p class="a-engines"><b>Engine options:</b> Aspose (proposed) · CWLP APIs / Tungsten (POC comparison) · Jasper (option to explore)</p>
+</div>
+</div>
+<div class="a-arrow"><div style="width:52px;height:36px;background:#1F5FD1;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div></div>
+<div class="a-col">
+<p class="a-label">Connects to</p>
+<div class="a-box ext"><h3 class="a-title">DocuSign</h3><p class="a-text">Envelopes from template signature positions</p></div>
+<div class="a-box ext"><h3 class="a-title">DocHub archive</h3><p class="a-text">Issued documents and certificate of completion</p></div>
+<div class="a-box ext"><h3 class="a-title">Callers</h3><p class="a-text">Status events: signed, archived, failed</p></div>
+</div>
+</div>
+<div class="a-bottom">
+<div class="a-block"><h3 class="a-title">Template management</h3>
+<ul class="a-list">
+<li>Owned by business and legal</li>
+<li>Word templates and clause library</li>
+<li>Maker-checker approval</li>
+<li>Approved ones go to DocGen</li>
+</ul></div>
+<div class="a-block"><h3 class="a-title">Document domains (one service first, split later)</h3>
+<div class="a-chips">
+<p class="a-chip">Securities-based lending</p>
+<p class="a-chip">Rules-based lending</p>
+<p class="a-chip">Credit memos and term sheets</p>
+<p class="a-chip tbd">Other (TBD)</p>
+</div></div>
+<div class="a-block"><h3 class="a-title">Tech stack</h3>
+<ul class="a-list">
+<li>Angular / React UI</li>
+<li>Spring Boot + Aspose</li>
+<li>MongoDB data store</li>
+<li>OpenShift, on premises</li>
+</ul></div>
+</div>
+
+</section>
+<section id="plan" class="light plan-slide">
+<p class="eyebrow">Plan · tentative, to be confirmed</p>
+<h1 class="title">Timeline, Devin ACUs and manpower</h1>
+<div class="tl">
+<div class="tl-row"><p class="mh first">Phase</p><p class="mh">Dec</p><p class="mh">Jan</p><p class="mh">Feb</p><p class="mh">Mar</p><p class="mh">Apr</p><p class="mh">May</p><p class="mh">Jun</p><p class="mh">Jul</p></div>
+<div class="tl-row"><p class="ph"><b>0</b> · POC demo and engine decision</p><p class="bar poc" style="grid-column: 2 / 3">POC</p></div>
+<div class="tl-row"><p class="ph"><b>1</b> · MVP: micro app, first domain, OpenShift SIT</p><p class="bar" style="grid-column: 3 / 5">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>2</b> · CP embedding, DocuSign, DocHub archive</p><p class="bar" style="grid-column: 5 / 7">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>3</b> · Bulk upload, packages, more domains</p><p class="bar" style="grid-column: 7 / 9">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>4</b> · UAT, accessibility sign-off, go-live</p><p class="bar live" style="grid-column: 9 / 10">4 wks</p></div>
+</div>
+<div class="plan-bottom">
+<div class="p-card">
+<h3 class="p-title">Manpower (about 6 FTE)</h3>
+<table class="p-table">
+<tr><th>Role</th><th class="num">FTE</th></tr>
+<tr><td>Front-end developer (micro app)</td><td class="num">1</td></tr>
+<tr><td>API developers (DocGen, integrations)</td><td class="num">2</td></tr>
+<tr><td>Template author / BA (Word templates)</td><td class="num">1</td></tr>
+<tr><td>QA, including accessibility</td><td class="num">1</td></tr>
+<tr><td>Tech lead and OpenShift / DevOps</td><td class="num">1</td></tr>
+</table>
+<p class="p-note">Plus business and legal SMEs, part time, for template sign-off</p>
+</div>
+<div class="p-card">
+<h3 class="p-title">Devin ACUs (about 1,100)</h3>
+<table class="p-table">
+<tr><th>Phase</th><th>Devin used for</th><th class="num">ACUs</th></tr>
+<tr><td>1 · MVP</td><td>Schemas, payloads, tests, viewer parts</td><td class="num">350</td></tr>
+<tr><td>2 · Integrations</td><td>DocuSign, DocHub, CP embedding</td><td class="num">300</td></tr>
+<tr><td>3 · Scale-out</td><td>Bulk jobs, packages, new domain types</td><td class="num">350</td></tr>
+<tr><td>4 · Go-live</td><td>Regression tests, fixes, runbooks</td><td class="num">100</td></tr>
+</table>
+<p class="p-note">1 ACU ≈ 15 min of Devin work; cost at our contracted rate</p>
+</div>
+</div>
+
+</section>
+<section id="extended-scope" class="dark">
+<p class="eyebrow">Build · what it delivers</p>
+<h1 class="title">Build: Lending Legal Document micro app</h1>
+<p class="lede">Six capabilities for the business and for technology, built as shown on slide 2 and delivered on the plan on slide 3.</p>
+<div class="caps">
+<div class="cap biz"><p class="cap-tag">Business value</p><h3 class="cap-title">Accessible documents</h3><p class="cap-text">Tagged PDF/UA output that screen readers can follow, for ADA and WCAG</p></div>
+<div class="cap biz"><p class="cap-tag">Business value</p><h3 class="cap-title">Templates owned by business and legal</h3><p class="cap-text">Word templates and a clause library; wording changes need no code release</p></div>
+<div class="cap biz"><p class="cap-tag">Business value</p><h3 class="cap-title">Sign and archive end to end</h3><p class="cap-text">DocuSign envelopes, then DocHub archive with the certificate of completion</p></div>
+<div class="cap tech"><p class="cap-tag">Technology value</p><h3 class="cap-title">One reusable micro app</h3><p class="cap-text">Embedded in Credit Platform, reused by other lending apps and the target state</p></div>
+<div class="cap tech"><p class="cap-tag">Technology value</p><h3 class="cap-title">Packages and bulk</h3><p class="cap-text">Document sets generated and signed together; batch runs with retries</p></div>
+<div class="cap tech"><p class="cap-tag">Technology value</p><h3 class="cap-title">Validation and audit</h3><p class="cap-text">Strict payload checks with clear errors; every document traceable</p></div>
+</div>
+
+</section>
+</body></html>

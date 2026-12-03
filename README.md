@@ -5,7 +5,7 @@ This repository is the proof of concept for a PDF-as-a-service for loan document
 | Folder | What it is |
 |---|---|
 | [`docgen-service/`](docgen-service/README.md) | **Deployable Spring Boot service** (Docker / AWS ECS): REST API that takes a JSON payload and returns PDF/UA or DOCX bytes, with JSON Schema validation, signature anchors, audit log, Dockerfile, ECS task definition, and sample clients in Java, Python and curl |
-| [`docs/presentations/poc-scope-deck/`](docs/presentations/poc-scope-deck/README.md) | Two-slide deck: POC scope (Tungsten via CWLP APIs vs Aspose, in a standalone micro app) and extended scope (PDF, images, editable source) |
+| [`docs/presentations/poc-scope-deck/`](docs/presentations/poc-scope-deck/README.md) | Lending Legal Document micro app deck (4 slides): POC scope, architecture, tentative plan, what the build delivers (PowerPoint, PDF, images, source) |
 | [`docgen-aspose-poc/`](docgen-aspose-poc/README.md) | Java/Maven POC: payload validation, Word template rendering (Aspose.Words), PDF/UA output, signature positions, signature fields and validation (Aspose.PDF), audit record. It also includes the accessibility showcase and the layout tests (dynamic rows, text overflow, two-column layouts, Spanish) |
 | [`a11y-check/`](a11y-check/README.md) | Vendor-neutral PDF accessibility checker (veraPDF PDF/UA-1 and WCAG 2.2, plus a PDFBox tag inventory). It works on any PDF, whatever produced it |
 

@@ -1,0 +1,38 @@
+<section id="plan" class="light plan-slide">
+<p class="eyebrow">Plan · tentative, to be confirmed</p>
+<h1 class="title">Timeline, Devin ACUs and manpower</h1>
+<div class="tl">
+<div class="tl-row"><p class="mh first">Phase</p><p class="mh">Dec</p><p class="mh">Jan</p><p class="mh">Feb</p><p class="mh">Mar</p><p class="mh">Apr</p><p class="mh">May</p><p class="mh">Jun</p><p class="mh">Jul</p></div>
+<div class="tl-row"><p class="ph"><b>0</b> · POC demo and engine decision</p><p class="bar poc" style="grid-column: 2 / 3">POC</p></div>
+<div class="tl-row"><p class="ph"><b>1</b> · MVP: micro app, first domain, OpenShift SIT</p><p class="bar" style="grid-column: 3 / 5">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>2</b> · CP embedding, DocuSign, DocHub archive</p><p class="bar" style="grid-column: 5 / 7">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>3</b> · Bulk upload, packages, more domains</p><p class="bar" style="grid-column: 7 / 9">8 weeks</p></div>
+<div class="tl-row"><p class="ph"><b>4</b> · UAT, accessibility sign-off, go-live</p><p class="bar live" style="grid-column: 9 / 10">4 wks</p></div>
+</div>
+<div class="plan-bottom">
+<div class="p-card">
+<h3 class="p-title">Manpower (about 6 FTE)</h3>
+<table class="p-table">
+<tr><th>Role</th><th class="num">FTE</th></tr>
+<tr><td>Front-end developer (micro app)</td><td class="num">1</td></tr>
+<tr><td>API developers (DocGen, integrations)</td><td class="num">2</td></tr>
+<tr><td>Template author / BA (Word templates)</td><td class="num">1</td></tr>
+<tr><td>QA, including accessibility</td><td class="num">1</td></tr>
+<tr><td>Tech lead and OpenShift / DevOps</td><td class="num">1</td></tr>
+</table>
+<p class="p-note">Plus business and legal SMEs, part time, for template sign-off</p>
+</div>
+<div class="p-card">
+<h3 class="p-title">Devin ACUs (about 1,100)</h3>
+<table class="p-table">
+<tr><th>Phase</th><th>Devin used for</th><th class="num">ACUs</th></tr>
+<tr><td>1 · MVP</td><td>Schemas, payloads, tests, viewer parts</td><td class="num">350</td></tr>
+<tr><td>2 · Integrations</td><td>DocuSign, DocHub, CP embedding</td><td class="num">300</td></tr>
+<tr><td>3 · Scale-out</td><td>Bulk jobs, packages, new domain types</td><td class="num">350</td></tr>
+<tr><td>4 · Go-live</td><td>Regression tests, fixes, runbooks</td><td class="num">100</td></tr>
+</table>
+<p class="p-note">1 ACU ≈ 15 min of Devin work; cost at our contracted rate</p>
+</div>
+</div>
+<aside>All numbers here are tentative and for discussion. Phase 0 is this week’s POC demo and the engine decision. Phase 1, about eight weeks from January, builds the MVP: the micro app and DocGen service on OpenShift SIT with the first document domain. Phase 2 embeds the micro app in Credit Platform and adds DocuSign and the DocHub archive. Phase 3 adds bulk upload, packages and the remaining domains: rules-based lending, credit memos and term sheets. Phase 4 is UAT, accessibility sign-off and go-live, targeting July. The core team is about six people: one front-end developer, two API developers, a template author or BA, QA with accessibility testing, and a tech lead covering OpenShift and DevOps, with business and legal SMEs part time for template sign-off. Devin is estimated at about 1,100 ACUs across the phases, mainly for schemas and sample payloads, tests, integration scaffolding and new document types; one ACU is roughly fifteen minutes of Devin work, and cost depends on our enterprise rate.</aside>
+</section>

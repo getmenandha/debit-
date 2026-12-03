@@ -1,0 +1,61 @@
+<section id="architecture" class="light arch-slide">
+<p class="eyebrow">Architecture · all proposals in one view</p>
+<h1 class="title">Lending Legal Document micro app: architecture</h1>
+<div class="a-main">
+<div class="a-col">
+<p class="a-label">Who uses it</p>
+<div class="a-box"><h3 class="a-title">Credit Platform (CP)</h3><p class="a-text">Embeds the micro app (after the POC)</p></div>
+<div class="a-box"><h3 class="a-title">Other lending apps</h3><p class="a-text">Same API and same viewer</p></div>
+<div class="a-box"><h3 class="a-title">Bulk upload</h3><p class="a-text">Batch jobs, retries, no duplicates</p></div>
+</div>
+<div class="a-arrow"><x-shape kind="arrow-right" style="width:52px;height:36px;background:#1F5FD1"></x-shape></div>
+<div class="a-col">
+<p class="a-label">Doc micro app (modern stack, reusable)</p>
+<div class="a-app">
+<div class="a-app-row">
+<div class="a-box mfe"><h3 class="a-title">Micro front end</h3><p class="a-text">Angular / React viewer: preview, print, download</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:30px;background:#1F5FD1"></x-shape>
+<div class="a-box svc"><h3 class="a-title">DocGen microservice</h3>
+<ul class="a-list">
+<li>Spring Boot, JSON Schema validation</li>
+<li>Template registry by template ID</li>
+<li>Packages, audit trail in MongoDB</li>
+<li>Aspose render to PDF/UA</li>
+</ul></div>
+</div>
+<p class="a-engines"><b>Engine options:</b> Aspose (proposed) · CWLP APIs / Tungsten (POC comparison) · Jasper (option to explore)</p>
+</div>
+</div>
+<div class="a-arrow"><x-shape kind="arrow-right" style="width:52px;height:36px;background:#1F5FD1"></x-shape></div>
+<div class="a-col">
+<p class="a-label">Connects to</p>
+<div class="a-box ext"><h3 class="a-title">DocuSign</h3><p class="a-text">Envelopes from template signature positions</p></div>
+<div class="a-box ext"><h3 class="a-title">DocHub archive</h3><p class="a-text">Issued documents and certificate of completion</p></div>
+<div class="a-box ext"><h3 class="a-title">Callers</h3><p class="a-text">Status events: signed, archived, failed</p></div>
+</div>
+</div>
+<div class="a-bottom">
+<div class="a-block"><h3 class="a-title">Template management</h3>
+<ul class="a-list">
+<li>Owned by business and legal</li>
+<li>Word templates and clause library</li>
+<li>Maker-checker approval</li>
+<li>Approved ones go to DocGen</li>
+</ul></div>
+<div class="a-block"><h3 class="a-title">Document domains (one service first, split later)</h3>
+<div class="a-chips">
+<p class="a-chip">Securities-based lending</p>
+<p class="a-chip">Rules-based lending</p>
+<p class="a-chip">Credit memos and term sheets</p>
+<p class="a-chip tbd">Other (TBD)</p>
+</div></div>
+<div class="a-block"><h3 class="a-title">Tech stack</h3>
+<ul class="a-list">
+<li>Angular / React UI</li>
+<li>Spring Boot + Aspose</li>
+<li>MongoDB data store</li>
+<li>OpenShift, on premises</li>
+</ul></div>
+</div>
+<aside>One view of everything proposed so far. Callers on the left: Credit Platform embeds the micro app after the POC, other lending apps reuse the same API and viewer, and bulk upload runs as batch jobs with retries and no duplicates. In the middle is the reusable doc micro app on the modern stack: a micro front end for viewing and package review, and the DocGen microservice, which validates the JSON payload against a schema, picks the template from the registry by template ID, builds packages, keeps the audit trail and renders accessible PDF/UA. Aspose is the proposed engine; the CWLP Tungsten APIs are the comparison in the POC, and Jasper remains an option to explore. On the right, documents go to DocuSign using the signature positions from the template, issued documents and the certificate of completion go to the DocHub archive, and callers get status events. Below: business and legal own templates and the clause library with maker-checker approval, publishing approved templates to DocGen; document domains are securities-based lending, rules-based lending, credit memos and term sheets, and others to be decided; the tech stack is an Angular or React micro front end, a Spring Boot service with Aspose, MongoDB for template metadata, requests and the audit trail, all running on OpenShift on premises. The Aspose licence file is kept in an OpenShift Secret and injected into the container at start-up, so it is never in the code or the image.</aside>
+</section>
