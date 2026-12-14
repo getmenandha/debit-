@@ -1,0 +1,22 @@
+{
+  "ruleSet": "document-selection",
+  "decision": "Document Selection",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "APPROVED",
+      "effectiveFrom": "2026-01-01",
+      "file": "1.0.0/document-selection.dmn",
+      "approvedBy": "product-owner, reviewer",
+      "notes": "Initial rules: agreement by interest rate, amendment, facility schedule, taxpayer form, spousal consent"
+    },
+    {
+      "version": "1.1.0",
+      "status": "APPROVED",
+      "effectiveFrom": "2027-01-01",
+      "file": "1.1.0/document-selection.dmn",
+      "approvedBy": "product-owner, reviewer",
+      "notes": "Adds ES-001: Spanish loan summary when the borrower prefers Spanish"
+    }
+  ]
+}

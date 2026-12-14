@@ -1,0 +1,93 @@
+{
+  "requestId": "REQ-2027-01-15-0007",
+  "applicationId": "APP-104871",
+  "applicationDate": "2027-01-15",
+  "deal": {
+    "lineType": "NEW_FACILITY",
+    "interestRate": "DAILY_COMPOUND",
+    "preferredLanguage": "es"
+  },
+  "parties": [
+    {
+      "partyId": "P-101",
+      "role": "BORROWER",
+      "type": "Individual",
+      "legalName": "José Muñoz Ibáñez",
+      "taxFormOnFile": false,
+      "taxpayer": {
+        "name": "José Muñoz Ibáñez",
+        "businessName": "-",
+        "classification": "INDIVIDUAL",
+        "exemptPayeeCode": "-",
+        "reportingExemptionCode": "-",
+        "address": "45 Calle Ocho",
+        "cityStateZip": "Miami, FL 33135",
+        "accounts": "CUST-889120",
+        "ein": "98-7654321"
+      }
+    },
+    {
+      "partyId": "P-102",
+      "role": "BORROWER",
+      "type": "Individual",
+      "legalName": "Lucía Muñoz",
+      "taxFormOnFile": true
+    }
+  ],
+  "agreement": {
+    "number": "TLA-2027-000091",
+    "date": "2027-01-15"
+  },
+  "lender": {
+    "name": "Example Bank N.A."
+  },
+  "borrower": {
+    "customerId": "CUST-889120",
+    "legalName": "José Muñoz Ibáñez",
+    "address": "45 Calle Ocho, Miami, FL 33135"
+  },
+  "facilities": [
+    {
+      "id": "F-001",
+      "type": "Term Loan A",
+      "typeEs": "Préstamo a plazo A",
+      "purpose": "Working capital",
+      "currency": "USD",
+      "amount": 2500000.0,
+      "maturityDate": "2031-11-16"
+    }
+  ],
+  "signers": [
+    {
+      "id": "borrower_1",
+      "name": "José Muñoz Ibáñez",
+      "role": "Borrower",
+      "roleEs": "Prestatario"
+    },
+    {
+      "id": "lender_1",
+      "name": "Priya Raman",
+      "role": "Lender - Relationship Manager",
+      "roleEs": "Prestamista, gestora de relaciones"
+    }
+  ],
+  "signatureRequired": true,
+  "terms": [
+    {
+      "heading": "Interest",
+      "text": "Interest accrues daily on the outstanding principal at the agreed rate and is payable monthly in arrears."
+    },
+    {
+      "heading": "Prepayment",
+      "text": "The borrower may prepay all or part of the loan on any business day with five business days' notice."
+    },
+    {
+      "heading": "Governing law",
+      "text": "This agreement is governed by the laws of the State of New York."
+    }
+  ],
+  "requester": {
+    "name": "Example Bank N.A.",
+    "address": "1 Example Plaza, New York, NY 10001"
+  }
+}

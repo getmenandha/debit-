@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Entity borrower, new facility, daily simple, one facility",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AGR-001" ]
+  },
+  {
+    "name": "Daily compound picks the compound agreement, not the simple one",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_COMPOUND",
+               "facilityCount": 1, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AGR-002" ]
+  },
+  {
+    "name": "More than one facility adds the facility schedule",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 3, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AGR-001", "SCH-001" ]
+  },
+  {
+    "name": "Individual borrower without a tax form on file gets a taxpayer form",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Individual", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": false },
+    "expectedRules": [ "AGR-001", "TAX-001" ]
+  },
+  {
+    "name": "Line increase: amendment plus schedule, no new agreement",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "LINE_INCREASE", "interestRate": null,
+               "facilityCount": 2, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AMD-001", "SCH-001" ]
+  },
+  {
+    "name": "Individual collateral provider needing spousal consent",
+    "version": "1.0.0",
+    "facts": { "partyRole": "COLLATERAL_PROVIDER", "partyType": "Individual", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "en", "spousalConsentRequired": true, "taxFormOnFile": false },
+    "expectedRules": [ "PSA-001" ]
+  },
+  {
+    "name": "Entity collateral provider: no spousal consent, no borrower documents",
+    "version": "1.0.0",
+    "facts": { "partyRole": "COLLATERAL_PROVIDER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "en", "spousalConsentRequired": true, "taxFormOnFile": false },
+    "expectedRules": [ ]
+  },
+  {
+    "name": "Spanish preference has no effect in 1.0.0",
+    "version": "1.0.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "es", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AGR-001" ]
+  },
+  {
+    "name": "1.1.0 adds the Spanish loan summary",
+    "version": "1.1.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Entity", "lineType": "NEW_FACILITY", "interestRate": "DAILY_SIMPLE",
+               "facilityCount": 1, "preferredLanguage": "es", "spousalConsentRequired": false, "taxFormOnFile": true },
+    "expectedRules": [ "AGR-001", "ES-001" ]
+  },
+  {
+    "name": "1.1.0 keeps every 1.0.0 behaviour (regression)",
+    "version": "1.1.0",
+    "facts": { "partyRole": "BORROWER", "partyType": "Individual", "lineType": "NEW_FACILITY", "interestRate": "DAILY_COMPOUND",
+               "facilityCount": 4, "preferredLanguage": "en", "spousalConsentRequired": false, "taxFormOnFile": false },
+    "expectedRules": [ "AGR-002", "SCH-001", "TAX-001" ]
+  }
+]

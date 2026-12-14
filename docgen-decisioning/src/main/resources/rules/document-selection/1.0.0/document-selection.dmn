@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://example.com/docgen/document-selection" id="_docsel_defs" name="DocumentSelection">
+  <description>Which loan documents to generate for one party of a loan application. Rule set version 1.0.0.</description>
+  <itemDefinition id="_it_tPartyRole" name="tPartyRole" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_tc_tPartyRole">
+      <text>&quot;BORROWER&quot;,&quot;COLLATERAL_PROVIDER&quot;,&quot;GUARANTOR&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_it_tPartyType" name="tPartyType" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_tc_tPartyType">
+      <text>&quot;Individual&quot;,&quot;Joint&quot;,&quot;Entity&quot;,&quot;Trust&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_it_tLineType" name="tLineType" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_tc_tLineType">
+      <text>&quot;NEW_FACILITY&quot;,&quot;LINE_INCREASE&quot;,&quot;LINE_AMEND&quot;,&quot;FACILITY_REPAPER&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_it_tInterestRate" name="tInterestRate" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_tc_tInterestRate">
+      <text>&quot;DAILY_SIMPLE&quot;,&quot;DAILY_COMPOUND&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_it_tLanguage" name="tLanguage" isCollection="false">
+    <typeRef>string</typeRef>
+    <typeConstraint id="_tc_tLanguage">
+      <text>&quot;en&quot;,&quot;es&quot;</text>
+    </typeConstraint>
+  </itemDefinition>
+  <itemDefinition id="_it_tDocument" name="tDocument" isCollection="false">
+    <itemComponent id="_ic_ruleCode" name="ruleCode" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_ic_documentCode" name="documentCode" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_ic_docgenType" name="docgenType" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_ic_scope" name="scope" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_ic_sequence" name="sequence" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_ic_mergeUnder" name="mergeUnder" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_it_tDocuments" name="tDocuments" isCollection="true">
+    <typeRef>tDocument</typeRef>
+  </itemDefinition>
+  <inputData id="_in_partyRole" name="partyRole">
+    <variable id="_var_partyRole" name="partyRole" typeRef="tPartyRole" />
+  </inputData>
+  <inputData id="_in_partyType" name="partyType">
+    <variable id="_var_partyType" name="partyType" typeRef="tPartyType" />
+  </inputData>
+  <inputData id="_in_lineType" name="lineType">
+    <variable id="_var_lineType" name="lineType" typeRef="tLineType" />
+  </inputData>
+  <inputData id="_in_interestRate" name="interestRate">
+    <variable id="_var_interestRate" name="interestRate" typeRef="tInterestRate" />
+  </inputData>
+  <inputData id="_in_facilityCount" name="facilityCount">
+    <variable id="_var_facilityCount" name="facilityCount" typeRef="number" />
+  </inputData>
+  <inputData id="_in_preferredLanguage" name="preferredLanguage">
+    <variable id="_var_preferredLanguage" name="preferredLanguage" typeRef="tLanguage" />
+  </inputData>
+  <inputData id="_in_spousalConsentRequired" name="spousalConsentRequired">
+    <variable id="_var_spousalConsentRequired" name="spousalConsentRequired" typeRef="boolean" />
+  </inputData>
+  <inputData id="_in_taxFormOnFile" name="taxFormOnFile">
+    <variable id="_var_taxFormOnFile" name="taxFormOnFile" typeRef="boolean" />
+  </inputData>
+  <decision id="_dec_docsel" name="Document Selection">
+    <variable id="_var_docsel" name="Document Selection" typeRef="tDocuments" />
+    <informationRequirement id="_ir_partyRole">
+      <requiredInput href="#_in_partyRole" />
+    </informationRequirement>
+    <informationRequirement id="_ir_partyType">
+      <requiredInput href="#_in_partyType" />
+    </informationRequirement>
+    <informationRequirement id="_ir_lineType">
+      <requiredInput href="#_in_lineType" />
+    </informationRequirement>
+    <informationRequirement id="_ir_interestRate">
+      <requiredInput href="#_in_interestRate" />
+    </informationRequirement>
+    <informationRequirement id="_ir_facilityCount">
+      <requiredInput href="#_in_facilityCount" />
+    </informationRequirement>
+    <informationRequirement id="_ir_preferredLanguage">
+      <requiredInput href="#_in_preferredLanguage" />
+    </informationRequirement>
+    <informationRequirement id="_ir_spousalConsentRequired">
+      <requiredInput href="#_in_spousalConsentRequired" />
+    </informationRequirement>
+    <informationRequirement id="_ir_taxFormOnFile">
+      <requiredInput href="#_in_taxFormOnFile" />
+    </informationRequirement>
+    <decisionTable id="_dt_docsel" hitPolicy="COLLECT" outputLabel="Document Selection" typeRef="tDocuments">
+      <input id="_ic_in_partyRole" label="partyRole">
+        <inputExpression id="_ie_partyRole" typeRef="tPartyRole">
+          <text>partyRole</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_partyType" label="partyType">
+        <inputExpression id="_ie_partyType" typeRef="tPartyType">
+          <text>partyType</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_lineType" label="lineType">
+        <inputExpression id="_ie_lineType" typeRef="tLineType">
+          <text>lineType</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_interestRate" label="interestRate">
+        <inputExpression id="_ie_interestRate" typeRef="tInterestRate">
+          <text>interestRate</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_facilityCount" label="facilityCount">
+        <inputExpression id="_ie_facilityCount" typeRef="number">
+          <text>facilityCount</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_preferredLanguage" label="preferredLanguage">
+        <inputExpression id="_ie_preferredLanguage" typeRef="tLanguage">
+          <text>preferredLanguage</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_spousalConsentRequired" label="spousalConsentRequired">
+        <inputExpression id="_ie_spousalConsentRequired" typeRef="boolean">
+          <text>spousalConsentRequired</text>
+        </inputExpression>
+      </input>
+      <input id="_ic_in_taxFormOnFile" label="taxFormOnFile">
+        <inputExpression id="_ie_taxFormOnFile" typeRef="boolean">
+          <text>taxFormOnFile</text>
+        </inputExpression>
+      </input>
+      <output id="_oc_ruleCode" name="ruleCode" typeRef="string" />
+      <output id="_oc_documentCode" name="documentCode" typeRef="string" />
+      <output id="_oc_docgenType" name="docgenType" typeRef="string" />
+      <output id="_oc_scope" name="scope" typeRef="string" />
+      <output id="_oc_sequence" name="sequence" typeRef="number" />
+      <output id="_oc_mergeUnder" name="mergeUnder" typeRef="string" />
+      <annotation name="Description" />
+      <rule id="_rule_01">
+        <inputEntry id="_r1_i0">
+          <text>&quot;BORROWER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r1_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r1_i2">
+          <text>&quot;NEW_FACILITY&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r1_i3">
+          <text>&quot;DAILY_SIMPLE&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r1_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r1_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r1_i7">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_r1_o0">
+          <text>&quot;AGR-001&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r1_o1">
+          <text>&quot;TERM_LOAN_AGREEMENT_DAILY_SIMPLE&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r1_o2">
+          <text>&quot;TERM_LOAN_AGREEMENT&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r1_o3">
+          <text>&quot;DEAL&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r1_o4">
+          <text>10</text>
+        </outputEntry>
+        <outputEntry id="_r1_o5">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Term loan agreement, daily simple interest</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_02">
+        <inputEntry id="_r2_i0">
+          <text>&quot;BORROWER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r2_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r2_i2">
+          <text>&quot;NEW_FACILITY&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r2_i3">
+          <text>&quot;DAILY_COMPOUND&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r2_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r2_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r2_i7">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_r2_o0">
+          <text>&quot;AGR-002&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r2_o1">
+          <text>&quot;TERM_LOAN_AGREEMENT_DAILY_COMPOUND&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r2_o2">
+          <text>&quot;TERM_LOAN_AGREEMENT&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r2_o3">
+          <text>&quot;DEAL&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r2_o4">
+          <text>10</text>
+        </outputEntry>
+        <outputEntry id="_r2_o5">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Term loan agreement, daily compounded interest</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_03">
+        <inputEntry id="_r3_i0">
+          <text>&quot;BORROWER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r3_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r3_i2">
+          <text>&quot;LINE_INCREASE&quot;,&quot;LINE_AMEND&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r3_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r3_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r3_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r3_i7">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_r3_o0">
+          <text>&quot;AMD-001&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r3_o1">
+          <text>&quot;AMENDMENT_AGREEMENT&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r3_o2">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="_r3_o3">
+          <text>&quot;DEAL&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r3_o4">
+          <text>15</text>
+        </outputEntry>
+        <outputEntry id="_r3_o5">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Amendment for a line increase or amendment (no DocGen template yet)</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_04">
+        <inputEntry id="_r4_i0">
+          <text>&quot;BORROWER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r4_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r4_i2">
+          <text>&quot;NEW_FACILITY&quot;,&quot;LINE_INCREASE&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r4_i4">
+          <text>&gt; 1</text>
+        </inputEntry>
+        <inputEntry id="_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r4_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r4_i7">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_r4_o0">
+          <text>&quot;SCH-001&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r4_o1">
+          <text>&quot;FACILITY_SCHEDULE&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r4_o2">
+          <text>&quot;FACILITY_SCHEDULE&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r4_o3">
+          <text>&quot;DEAL&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r4_o4">
+          <text>20</text>
+        </outputEntry>
+        <outputEntry id="_r4_o5">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Schedule of facilities when there is more than one facility</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_05">
+        <inputEntry id="_r5_i0">
+          <text>&quot;BORROWER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r5_i1">
+          <text>&quot;Individual&quot;,&quot;Joint&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r5_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r5_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r5_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r5_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r5_i7">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="_r5_o0">
+          <text>&quot;TAX-001&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r5_o1">
+          <text>&quot;TAXPAYER_FORM&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r5_o2">
+          <text>&quot;TAXPAYER_FORM&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r5_o3">
+          <text>&quot;PARTY&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r5_o4">
+          <text>40</text>
+        </outputEntry>
+        <outputEntry id="_r5_o5">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Taxpayer form for each individual borrower without one on file</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_06">
+        <inputEntry id="_r6_i0">
+          <text>&quot;COLLATERAL_PROVIDER&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r6_i1">
+          <text>&quot;Individual&quot;,&quot;Joint&quot;</text>
+        </inputEntry>
+        <inputEntry id="_r6_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r6_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r6_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r6_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_r6_i6">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="_r6_i7">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_r6_o0">
+          <text>&quot;PSA-001&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r6_o1">
+          <text>&quot;SPOUSAL_CONSENT&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r6_o2">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="_r6_o3">
+          <text>&quot;PARTY&quot;</text>
+        </outputEntry>
+        <outputEntry id="_r6_o4">
+          <text>50</text>
+        </outputEntry>
+        <outputEntry id="_r6_o5">
+          <text>&quot;TERM_LOAN_AGREEMENT&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Spousal consent for each individual collateral provider, signed with the agreement</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_diagram" name="Default DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_dt_docsel">
+            <kie:width>60</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>170</kie:width>
+            <kie:width>110</kie:width>
+            <kie:width>260</kie:width>
+            <kie:width>200</kie:width>
+            <kie:width>90</kie:width>
+            <kie:width>90</kie:width>
+            <kie:width>190</kie:width>
+            <kie:width>360</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_sh_partyRole" dmnElementRef="_in_partyRole" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="40" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_partyType" dmnElementRef="_in_partyType" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="240" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_lineType" dmnElementRef="_in_lineType" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="440" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_interestRate" dmnElementRef="_in_interestRate" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="640" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_facilityCount" dmnElementRef="_in_facilityCount" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="840" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_preferredLanguage" dmnElementRef="_in_preferredLanguage" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1040" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_spousalConsentRequired" dmnElementRef="_in_spousalConsentRequired" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1240" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_taxFormOnFile" dmnElementRef="_in_taxFormOnFile" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1440" y="60" width="180" height="60" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_sh_docsel" dmnElementRef="_dec_docsel" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="700" y="260" width="240" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_ed_partyRole" dmnElementRef="_ir_partyRole">
+        <di:waypoint x="130" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_partyType" dmnElementRef="_ir_partyType">
+        <di:waypoint x="330" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_lineType" dmnElementRef="_ir_lineType">
+        <di:waypoint x="530" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_interestRate" dmnElementRef="_ir_interestRate">
+        <di:waypoint x="730" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_facilityCount" dmnElementRef="_ir_facilityCount">
+        <di:waypoint x="930" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_preferredLanguage" dmnElementRef="_ir_preferredLanguage">
+        <di:waypoint x="1130" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_spousalConsentRequired" dmnElementRef="_ir_spousalConsentRequired">
+        <di:waypoint x="1330" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_ed_taxFormOnFile" dmnElementRef="_ir_taxFormOnFile">
+        <di:waypoint x="1530" y="120" />
+        <di:waypoint x="820" y="260" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
