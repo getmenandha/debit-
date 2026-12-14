@@ -1,0 +1,46 @@
+server:
+  port: 8081            # docgen-service runs on 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: docgen-decisioning
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+docgen:
+  rules:
+    # Rule store. classpath:/rules/ for this sample; in DEV/UAT/PROD point it at the published,
+    # versioned rule files, e.g. file:/opt/docgen/rules/ (mounted volume / synced from the rule repo).
+    location: ${DOCGEN_RULES_LOCATION:classpath:/rules/}
+    rule-set: document-selection
+    # DRAFT versions can be used only when pinned and only where this is true (DEV/UAT). Keep false in PROD.
+    allow-draft: ${DOCGEN_RULES_ALLOW_DRAFT:false}
+  preview:
+    # docgen-service (Aspose). Each selected document comes back with the exact request to send there.
+    base-url: ${DOCGEN_PREVIEW_BASE_URL:http://localhost:8080}
+    path: /api/v1/documents/{type}
+    query: format=pdf
+    types:
+      TERM_LOAN_AGREEMENT:
+        fields: [ agreement, lender, borrower, facilities, collateral, covenants, signers, signatureRequired ]
+      FACILITY_SCHEDULE:
+        fields: [ borrower, facilities ]
+      LOAN_SUMMARY_ES:
+        fields: [ agreement, lender, borrower, facilities, signers ]
+      TAXPAYER_FORM:
+        fields: [ terms, requester ]
+        party-fields:            # PARTY-scoped document: these come from the party it is generated for
+          taxpayer: taxpayer

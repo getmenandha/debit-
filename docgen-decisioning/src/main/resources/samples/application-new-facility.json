@@ -1,0 +1,115 @@
+{
+  "requestId": "REQ-2026-12-14-0001",
+  "applicationId": "APP-104233",
+  "applicationDate": "2026-12-14",
+  "deal": {
+    "lineType": "NEW_FACILITY",
+    "interestRate": "DAILY_SIMPLE",
+    "preferredLanguage": "en"
+  },
+  "parties": [
+    {
+      "partyId": "P-001",
+      "role": "BORROWER",
+      "type": "Entity",
+      "legalName": "Northwind Logistics LLC",
+      "taxFormOnFile": true
+    },
+    {
+      "partyId": "P-002",
+      "role": "COLLATERAL_PROVIDER",
+      "type": "Individual",
+      "legalName": "Jane Alvarez",
+      "spousalConsentRequired": true
+    }
+  ],
+  "agreement": {
+    "number": "TLA-2026-004512",
+    "date": "2026-12-14"
+  },
+  "lender": {
+    "name": "Example Bank N.A."
+  },
+  "borrower": {
+    "customerId": "CUST-778812",
+    "legalName": "Northwind Logistics LLC",
+    "address": "200 Harbor Way, Suite 400, Wilmington, DE 19801"
+  },
+  "facilities": [
+    {
+      "id": "F-001",
+      "type": "Term Loan A",
+      "typeEs": "Préstamo a plazo A",
+      "purpose": "Working capital",
+      "currency": "USD",
+      "amount": 2500000.0,
+      "maturityDate": "2031-11-16"
+    },
+    {
+      "id": "F-002",
+      "type": "Revolving Credit",
+      "typeEs": "Línea de crédito renovable",
+      "purpose": "General corporate purposes",
+      "currency": "USD",
+      "amount": 750000.0,
+      "maturityDate": "2029-11-16"
+    },
+    {
+      "id": "F-003",
+      "type": "Equipment Line",
+      "typeEs": "Línea de equipos",
+      "purpose": "Delivery vehicles",
+      "currency": "USD",
+      "amount": 400000.0,
+      "maturityDate": "2030-05-31"
+    }
+  ],
+  "collateral": [
+    {
+      "description": "Warehouse at 12 Dock Road, Newark NJ",
+      "currency": "USD",
+      "value": 3100000.0,
+      "ltvLimitPct": 75
+    }
+  ],
+  "covenants": [
+    {
+      "name": "Debt Service Coverage Ratio",
+      "threshold": "minimum 1.25x",
+      "frequency": "quarterly"
+    }
+  ],
+  "signers": [
+    {
+      "id": "borrower_1",
+      "name": "Jane Alvarez",
+      "role": "Borrower - CFO",
+      "roleEs": "Prestataria, directora financiera"
+    },
+    {
+      "id": "lender_1",
+      "name": "Priya Raman",
+      "role": "Lender - Relationship Manager",
+      "roleEs": "Prestamista, gestora de relaciones"
+    }
+  ],
+  "signatureRequired": true,
+  "terms": [
+    {
+      "heading": "Interest",
+      "text": "Interest accrues daily on the outstanding principal at the agreed rate and is payable monthly in arrears."
+    },
+    {
+      "heading": "Prepayment",
+      "text": "The borrower may prepay all or part of the loan on any business day with five business days' notice."
+    },
+    {
+      "heading": "Governing law",
+      "text": "This agreement is governed by the laws of the State of New York."
+    }
+  ],
+  "requester": {
+    "name": "Example Bank N.A.",
+    "address": "1 Example Plaza, New York, NY 10001"
+  }
+}
